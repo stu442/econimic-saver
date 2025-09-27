@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 경제 지표
+model Indicator {
+  id          Int       @id @default(autoincrement())
+  code        String    @unique     // e.g. CPI, GDP
+  title       String               // 지표 이름
+  description String?               // 설명
+  unit        String?               // %, USD, INDEX 등
+  frequency   String?               // M, Q, A...
+  createdAt   DateTime  @default(now())
+
+  observations Observation[]
+}
+
+// 지표 값 (시계열)
+model Observation {
+  indicatorId Int
+  ts          DateTime
+  value       Decimal   @db.Decimal(20, 8)
+
+  indicator   Indicator @relation(fields: [indicatorId], references: [id])
+
+  @@id([indicatorId, ts])   // 지표+시점 고유
+}
+
+// 경제 뉴스
+model News {
+  id        Int      @id @default(autoincrement())
+  source    String   // 뉴스 출처
+  title     String
+  url       String   @unique
+  content   String?
+  published DateTime
+  createdAt DateTime @default(now())
+
+  @@index([published])
+}

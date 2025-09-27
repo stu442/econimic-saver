@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    container_name: economic-saver-db
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "127.0.0.1:5432:5432"  # 로컬 개발만 공개. 홈서버에선 외부 공개 비권장
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frogsoo -d economic-saver-db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
