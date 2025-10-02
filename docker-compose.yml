@@ -1,7 +1,7 @@
 services:
   db:
     image: postgres:16
-    container_name: economic-saver-db
+    container_name: economic_saver_db
     restart: unless-stopped
     env_file:
       - .env
@@ -10,7 +10,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U frogsoo -d economic-saver-db"]
+      test: ["CMD-SHELL", "pg_isready -U frogsoo -d economic_saver_db"]
       interval: 5s
       timeout: 3s
       retries: 5

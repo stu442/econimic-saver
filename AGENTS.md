@@ -1,23 +1,20 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-Core application code lives in `src/`; keep new features in focused modules (for example `src/budget/budget.service.ts`) and expose a single entry through `src/index.ts`. Generated build output belongs in `dist/` (git-ignored). Database schema and migrations live under `prisma/`, with migration batches in `prisma/migrations/` and shared environment variables defined in `.env`.
+Keep application code inside `src/`, separated by domain folders (for example, `src/budget/` housing services and repositories). The single entry point is `src/index.ts`. Co-locate tests under `src/__tests__/` to mirror the source layout. Prisma artifacts live in `prisma/schema.prisma` and `prisma/migrations/`. Generated build output belongs in `dist/` and should stay out of version control.
 
 ## Build, Test, and Development Commands
-Run `npm install` after cloning. Use `npx ts-node src/index.ts` for quick ad-hoc execution, or `npx nodemon --watch src --exec ts-node src/index.ts` for hot-reload development. Compile TypeScript with `npx tsc --project tsconfig.json`, which emits JS and declaration files into `dist/`. Manage database changes with `npx prisma migrate dev` and keep the client in sync using `npx prisma generate` after edits to `schema.prisma`.
+Run `npm install` before contributing. Use `npx ts-node src/index.ts` for quick manual checks and `npx nodemon --watch src --exec ts-node src/index.ts` for hot reload during development. Type-check with `npx tsc --project tsconfig.json`. After Prisma schema edits, execute `npx prisma migrate dev` and then `npx prisma generate` to align the database and client.
 
 ## Coding Style & Naming Conventions
-The project is strict TypeScript (`tsconfig.json` enforces `strict`, `isolatedModules`, and CommonJS output). Prefer ES module `import`/`export`, camelCase for variables and functions, PascalCase for classes, and kebab-case filenames (for example `user-repository.ts`). Indent with two spaces and keep functions small; add brief doc comments when behavior is non-obvious.
+TypeScript strict mode is enabled, so prefer explicit return types and handle nullability defensively. Follow ES module syntax with two-space indentation. Name variables and functions in camelCase, classes in PascalCase, and files in kebab-case (`user-repository.ts`). Keep reusable logic modular and add short comments only when intent is not obvious.
 
 ## Testing Guidelines
-A dedicated test runner is not wired up yet. When contributing, place new tests beside the code under `src/__tests__/` and run them with `node --test` or the framework you introduce. Always run `npx tsc --noEmit` to enforce type safety before opening a pull request and document any manual verification steps (such as API smoke checks).
-
-## Commit & Pull Request Guidelines
-Structure commits in logical slices and use imperative, scope-prefixed messages (for example `feat(auth): add password hashing`). Reference issues in the footer when applicable. Pull requests should outline the change, include screenshots or CLI output when the behavior changes, list testing performed, and note any follow-up work.
+The project targets Node 20+, so run tests with `node --test src/__tests__/`. Place new specs alongside their related source folders. Aim for thorough coverage of critical budget flows and document any manual testing. Before publishing, run `npx tsc --noEmit` to ensure types remain sound.
 
 ## Security & Configuration Tips
-Never commit secrets; keep `.env` local and share sanitized examples as `.env.example`. Regenerate Prisma clients after changing connection details, and verify `docker-compose.yml` stays aligned with the schema. Review dependencies for known vulnerabilities before releasing substantial changes.
+Store secrets in `.env` and maintain an up-to-date `.env.example` for onboarding. Keep `docker-compose.yml` synchronized with schema and environment changes. Run `npm audit` regularly and avoid committing generated Prisma client files or other sensitive artifacts.
 
-## 전달 사항
+## 지시
 
-- 답변은 한국어로 한다.
+- 응답은 반드시 한국어로 한다.
